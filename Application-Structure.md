@@ -9,3 +9,15 @@ Contains core configuration files
 
 **server.js**
 The main server file which starts everything up
+
+**app/api/**
+Modules that handle endpoints which our front-end application will request data from
+
+**app/models/**
+Modules for handling db interactions
+
+**app/services/**
+Background services that the server runs
+
+**app/utilities/**
+Sort of a "miscellaneous" folder for supporting modules
