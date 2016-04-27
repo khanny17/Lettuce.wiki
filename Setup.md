@@ -4,4 +4,5 @@ This details the steps to setup and run the code on your local machine
 2. Download code
 3. Go into code directory, run **npm install**
 4. Run **npm install -g gulp**
-5. Run **gulp**
+5. Create a .env file based on the SAMPLE_ENV file
+6. Run **gulp**
