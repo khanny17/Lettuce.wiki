@@ -1,6 +1,6 @@
 Welcome to the Lettuce wiki!
 
-
+Check out the links on the side
 
 
 Continuous Integration:
