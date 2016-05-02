@@ -1,0 +1,14 @@
+### Unique subdomains for each team
+
+This feature causes us some interesting challenges. Despite the challenges, we agreed that the personal touch the subdomain added was worth writing a bit of hacky code.
+
+ We are handling the routing for this entirely on the frontend. In our routes.js file, we have a listener for the ui-router $stateChangeStart event that grabs the subdomain from the url and determines if you are trying to view the team-specific version of the site, or the generic, non-team version of the site. We then redirect you if you're trying to go to the wrong state.
+
+One interesting case is when a user types in a subdomain name that doesn't actually exist. To handle that event, we have a state that does not have the "base" nor "team" state as its' parent. This is called "notfound". (yes, i didn't camelcase it. I'm not sure why, but I at least kept it consistent as in the url, which is "/notfound", the controller module, which is "NotfoundController", and the controller itself, which is notfoundController, not to mention the filename, "notfound-controller.js" and the template filename, "notfound.html". Making notfound one word is probably the most ridiculous thing I've done, and I could easily rename it, but I am just so painfully lazy that I just kept rolling with it, even as I was coding it for the first time)
+
+Anyways, that case caught me off guard because i originally had it under the "team" state (team.notfound), but that was being caught by our $stateChangeStart watcher and caused some interesting errors.
+
+
+
+Something else the subdomain gives us is a restriction on the team names themselves - you cant have teamnames that are the same but with different casing. When you type your subdomain into your browser and hit enter, it lowercases the name - it doesn't preserve your casing. This is not a problem per se, although we do need to validate this when creating teams.
+This led to us adding a field to our database model called "nameLower" - the reason being that querying by a case-insensitive regex is apparently slow. We made the decision that the extra space used by the new field was preferable to increasing the time of the query. Querying for teamnames is something we will need to do very frequently, so it is worth the extra space cost to hold a lowercase version of the name.
