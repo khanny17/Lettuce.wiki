@@ -12,3 +12,7 @@ Anyways, that case caught me off guard because i originally had it under the "te
 
 Something else the subdomain gives us is a restriction on the team names themselves - you cant have teamnames that are the same but with different casing. When you type your subdomain into your browser and hit enter, it lowercases the name - it doesn't preserve your casing. This is not a problem per se, although we do need to validate this when creating teams.
 This led to us adding a field to our database model called "nameLower" - the reason being that querying by a case-insensitive regex is apparently slow. We made the decision that the extra space used by the new field was preferable to increasing the time of the query. Querying for teamnames is something we will need to do very frequently, so it is worth the extra space cost to hold a lowercase version of the name.
+
+### Static Data Versioning
+
+The static api data changes very infrequently (hence the word "static"). To save time, we have a collection in our database of versions, where we map versions to a data type. When we first get static data from an endpoint, we save the version number in a new entry in our Version collection. Then, when we grab the static data again, we check our version number before committing anything to the database. If we already have the same version number, we don't bother updating our data
