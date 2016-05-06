@@ -1,0 +1,7 @@
+Our implementation of filters is interesting. We have a concept of a Filter object, which has a type. That type is interpreted on the front end to activate custom angular filters that we've written. Starting out, we had two types of filter: Summoner and Role. Summoner is used to sort the champions by that summoner's champion mastery. Role is used to remove champions that don't have that role. 
+
+In my opinion, the benefit of having a common filter model that is then interpreted on the front-end based on type is that we can easily create a new type of filter that can be used the same way as the other ones. Then, it is just a matter of creating an angular filter that performs the desired functionality, and passing it the data from our filters.
+
+Currently there are some flaws with our implementation. First and foremost, the types are defined both on the back end and on the front end. Moving forward, I would really like to define the types in one place - the back end - and pass that information to the front end.
+
+Second, the logic for giving the filters their desired data is currently housed in the "builder-column" directive. I feel that that directive in particular is getting too bloated - its doing too much. Given more time, I would like to find a solution that provides higher cohesion.
