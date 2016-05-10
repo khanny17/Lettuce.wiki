@@ -9,4 +9,4 @@ This details the steps to setup and run the code on your local machine
 7. Run **npm install -g gulp**
 8. Change the DB url and secret in the config.dev.js file to your own personal database url.
 9. Create a .env file based on the SAMPLE_ENV file
-10. Run **gulp**
+10. Run **gulp run**
