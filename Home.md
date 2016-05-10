@@ -7,7 +7,7 @@ Continuous Integration:
 https://travis-ci.org/khanny17/Lettuce
 
 
-A note to the judges:
+### A note to the judges:
 You will notice that there are commits in this repository that occur prior to April 22nd, 2016. This repo originally had code that was used by myself as I experimented with the Riot API for the first time. 
 
 When my partner approached me with the idea for LettuceLOL, we decided to use this repo as a starting point to bootstrap our project. It did not occur to us until later that this might be considered in violation of the following rule: 
