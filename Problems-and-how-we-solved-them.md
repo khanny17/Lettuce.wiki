@@ -1,3 +1,7 @@
+### How to store the Comp/Lanes/Filters relationship
+
+We had to decide whether we wanted to store the relationship from the "Comp" model to its Lanes on the Comp object (a list of Lane IDs) or on the Lane object (each lane has a Comp ID). We took a moment and brainstormed the possible use cases for accessing the Lane objects. We decided to store the comp ID on the Lane objects. Our reasoning was that the slow operation was getting the full comp object - constructing a comp with lanes and filters from the ground up to send to the frontend. However, we realized that after the initial time cost of constructing the full comp, further access to the lanes and filters would be done with sockets. Storing the id of its parent on the child made adding and deleting those children documents simpler and faster to do. This model slowed down the initial pull of the full comp, but kept the live updates lean, so we went with that, and were happy with the results.
+
 ### Unique subdomains for each team
 
 This feature causes us some interesting challenges. Despite the challenges, we agreed that the personal touch the subdomain added was worth writing a bit of hacky code.
