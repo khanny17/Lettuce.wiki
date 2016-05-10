@@ -2,7 +2,7 @@ When we set out on this project we wanted to make something that doesn't just be
 
 Our site allows teams and clubs to create personalized pages that allow them to manage fellow summoners in their club and/or team and plan for certain scenarios. There are other team comp builders out there, so you may be wondering what sets this apart from the rest.
 
-First, live updating. Yes, you heard right, as multiple members are logged in at the same time to the team page any changes they make are shown immediately to teammates. This means that if you are working on making a poke comp and your top picks Sion, your jungle who was thinking about being a tank now realizes that we already have a tank and can pick something that better fits the comp.
+First, live updating. Yes, you heard right, as multiple members are logged in at the same time to the team page any changes they make are shown immediately to teammates. This means that if you are working on making a comp and your top picks Sion, your jungle who was thinking about being a tank now realizes that we already have a tank and can pick something that better fits the comp.
 
 Second, unique pages for each team. This is something that we don't see a lot of sites do and it's actually pretty awesome. Now your team has its own personal page! This gives you a unique experience because now you can get your friends together send them the URL and have them go to the personal page for some awesome comp building.
 
