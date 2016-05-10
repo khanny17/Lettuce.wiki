@@ -1,10 +1,11 @@
 ### Live Chat System
 
-A simple chat for everyone on a specific league page. Thinking it could be two chats one for authenticated users of a team page and one for random people just checking the team page out. Also, long term we want to investigate using webRTC for voice chatting on a team page. Once someone logs into the page it sends them into a voice chat room to communicate with their fellow summoners.
+A simple chat for everyone on a specific league page. Thinking it could be two chats one for authenticated users of a team page and one for random people just checking the team page out. Also, long term we want to investigate using webRTC for voice chatting on a team page. Once someone logs into the page it sends them into a voice chat room to communicate with their fellow summoners. We looked into this technology and it actually looks decently easy to use. We wanted to implement it for this version, but external engagements forced us to cut this feature.
 
 ### More Backend Authentication
 
-One thing we realized is that even though we have authentication on the front end. In the backend, we need to fix how it is handled in regards to sockets. So if someone was to right click on the page and delete the disabled field they would be able to send data back to our database and change the comp which is something we want to fix. We realized that we need to work on a way to not only make it secure but also to keep website speeds up so that the site doesn't feel slow when in use.
+There are several places where we only used front end authentication for certain functionality. For example, we need to add backend authentication for the socket updates. If someone was to right click on the page and delete the disabled attribute on a filter input, they could change the filter without being logged in. We realized this was an issue, but didn't have time to look into how to implement authentication on sockets while still keeping the speed of the sockets up.
+There are some other validation checks that need to be verified on the backend as well. Given more time, we would go back and make sure everything is completely validated on both ends.
 
 ### Updated Styling 
 
